@@ -1,0 +1,15 @@
+node_modules/
+dist/
+site/verify/out/
+.env
+.env.*
+!.env.example
+output/
+__pycache__/
+*.pyc
+.DS_Store
+.vite/
+playwright-report/
+test-results/
+.opencode/
+.kilo/
