@@ -11,6 +11,7 @@
 | Marketing wrapper order (`site/scripts/check-wrappers.mjs`) | 9/9 in order |
 | Studio browser smoke (`site/scripts/smoke-studio.mjs`) | DuckDB init, gallery query, chart/table/caveats, settings, history — all pass, no console errors |
 | Marketing visual verification (`npm run verify-sections -w site`) | 36 screenshots (9 sections × 1440/991/768/480 px), no console errors, no failed requests; mean per-channel pixel difference vs originals ≈ 0.8–6.7/255 for 8 of 9 sections (08's original was captured at 1408 px) |
+| Live Pages verification (post-merge) | `https://RavaniRoshan.github.io/octascope/` renders all 9 wrappers with zero console errors/failed requests; `https://RavaniRoshan.github.io/octascope/app/` passes the same browser smoke as local (7 seed tables, gallery query, caveats, settings, history) |
 
 ## LLM evaluation
 

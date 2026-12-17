@@ -299,8 +299,8 @@ The captured sections' own links stay untouched. The octascope studio link is no
 ## 5. Deployment and CI
 
 - **Hosting:** GitHub Pages, repo `RavaniRoshan/octascope`, project-site base `/octascope/`.
-  - Marketing site → `https://ravanitroshan.github.io/octascope/` (`site/` build with `base: '/octascope/'`).
-  - Studio → `https://ravanitroshan.github.io/octascope/app/` (`studio/` build with `base: '/octascope/app/'`, hash routing, seed files under `/octascope/app/data/seed/`).
+  - Marketing site → `https://RavaniRoshan.github.io/octascope/` (`site/` build with `base: '/octascope/'`).
+  - Studio → `https://RavaniRoshan.github.io/octascope/app/` (`studio/` build with `base: '/octascope/app/'`, hash routing, seed files under `/octascope/app/data/seed/`).
 - **Workflow `.github/workflows/deploy.yml`** (on push to `main`): install Node 24, `npm ci` at root; run `npm run build` (builds `site` and `studio`); run scope checker, asset manifest check (no remote 21st.dev URLs in `site/dist`), unit tests, golden SQL check; assemble `_site/` = `site/dist/*` + `studio/dist/*` under `_site/app/`; configure-pages → upload-pages-artifact → deploy-pages. Add `_site/.nojekyll`.
 - **CI `.github/workflows/ci.yml`** (on PR): typecheck, unit tests, build, scope check, golden SQL check against committed seed, Playwright smoke (studio loads seed, gallery question returns rows; site renders 9 wrappers with zero console errors). LLM evals are manual/local (need a key), results committed.
 - No secrets required for build or deploy. No server, no functions, no database.

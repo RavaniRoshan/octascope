@@ -2,7 +2,7 @@
 
 **Ask GitHub anything.** A local-first, AI-native successor to OSSInsight: ask a question in plain English, watch an agent write DuckDB SQL, run it in your browser over OSSInsight's released GitHub dataset, and get a table, chart, and caveated summary back.
 
-- **Live (after Pages deploy):** marketing `https://ravanitroshan.github.io/octascope/`, studio `https://ravanitroshan.github.io/octascope/app/`
+- **Live (after Pages deploy):** marketing `https://RavaniRoshan.github.io/octascope/`, studio `https://RavaniRoshan.github.io/octascope/app/`
 - **Data:** OSSInsight (PingCAP), ODC-BY 1.0, pinned Hugging Face revisions. Not affiliated with OSSInsight, PingCAP, or GitHub.
 - **Status:** v1 in progress; see `plan.md` for the full specification and `docs/` for details.
 
