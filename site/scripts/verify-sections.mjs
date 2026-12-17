@@ -17,14 +17,14 @@ const OUT = join(SITE, 'verify/out');
 const BASE_URL = process.env.SITE_URL || 'http://localhost:5173/';
 const WIDTHS = [1440, 991, 768, 480];
 const FOLDERS = [
-  'benchmark-report',
-  'main-navigation',
-  'gtm-platform',
-  'gtm-ai-playbook-use-cases',
-  'customer-testimonial',
-  'platform-architecture',
-  'gtm-ai-strategy-resources',
-  'demo-call-to-action',
+  'announcement',
+  'navigation',
+  'hero',
+  'use-cases',
+  'answers',
+  'architecture',
+  'resources',
+  'cta',
   'footer',
 ];
 

@@ -36,10 +36,17 @@ interface ViewState extends QueryResult {
   source: 'gallery' | 'agent' | 'sql' | 'share';
 }
 
-function readHash(): { kind: 'ask' | 'settings' | 'share'; payload?: ReturnType<typeof decodeShare> } {
+function readHash(): { kind: 'ask' | 'settings' | 'share' | 'prefill'; value?: string; payload?: ReturnType<typeof decodeShare> } {
   const h = window.location.hash.replace(/^#\/?/, '');
   if (h === 'settings') return { kind: 'settings' };
   if (h.startsWith('q/')) return { kind: 'share', payload: decodeShare(h.slice(2)) };
+  if (h.startsWith('ask/')) {
+    try {
+      return { kind: 'prefill', value: decodeURIComponent(h.slice(4)) };
+    } catch {
+      return { kind: 'ask' };
+    }
+  }
   return { kind: 'ask' };
 }
 
@@ -76,6 +83,7 @@ export default function App() {
     });
     const route = readHash();
     if (route.kind === 'settings') setSettingsOpen(true);
+    if (route.kind === 'prefill' && route.value) setQuestion(route.value);
     if (route.kind === 'share' && route.payload) {
       setQuestion(route.payload.q);
       setSql(route.payload.sql ?? '');
@@ -88,6 +96,7 @@ export default function App() {
     const onHash = () => {
       const r = readHash();
       if (r.kind === 'settings') setSettingsOpen(true);
+      if (r.kind === 'prefill' && r.value) setQuestion(r.value);
       if (r.kind === 'share' && r.payload) {
         setQuestion(r.payload.q);
         setSql(r.payload.sql ?? '');

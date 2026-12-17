@@ -14,7 +14,7 @@ OSSInsight shut down on 2026-12-04 (API 410, Data Explorer retired, widgets froz
 
 | Path | What it is |
 |---|---|
-| `site/` | Faithful React rebuild of the 9 captured Copy.ai marketing sections (Vite, JSX). Deploys to the Pages site root. |
+| `site/` | octascope's own landing page in React (Vite, JSX), designed from a reference capture but written for this product. Deploys to the Pages site root. |
 | `studio/` | Product: Vite + React + TypeScript, DuckDB-WASM, agent loop, charts, gallery. Deploys under `/octascope/app/`. |
 | `pipeline/` | Builds the small seed dataset from pinned Hugging Face revisions. |
 | `evals/` | 40 golden SQL questions, CI check, LLM eval runner, recorded results. |
@@ -28,7 +28,7 @@ npm ci                       # npm workspaces: site + studio
 npm run dev:site             # http://localhost:5173/
 npm run dev:studio           # http://localhost:5174/
 npm test                     # studio unit tests (55)
-npm run scope                # section CSS scoping check
+npm run check-wrappers -w site # landing page wrapper order check
 npm run build                # both production builds
 ```
 
@@ -57,7 +57,7 @@ Presets: OpenAI, OpenRouter, Groq, Ollama (`http://localhost:11434/v1`), plus An
 
 - `uv run --with duckdb python evals/check_golden_sql.py` — 40/40 golden SQL queries execute against the committed seed (CI gate).
 - `npm test -w studio` — 55 unit tests covering the SQL guard, share links, CSV, chart selection, and caveats.
-- `npm run verify-sections -w site` — Playwright screenshots of all 9 wrappers at 1440/991/768/480 px into `site/verify/out/`; compare with the captured `*.png` originals.
+- `npm run verify-sections -w site` - Playwright screenshots of all 9 wrappers at 1440/991/768/480 px into `site/verify/out/`; zero console errors and zero failed requests.
 - `node site/scripts/smoke-studio.mjs` — browser smoke: DuckDB init, gallery query, chart/table/caveats, settings and history.
 
 See `docs/eval-report.md` for recorded numbers and known limits.
@@ -72,7 +72,7 @@ See `docs/eval-report.md` for recorded numbers and known limits.
 
 ## Marketing site
 
-`site/src/sections/<folder>/App.jsx` holds the nine captured sections, rendered in the order specified in `plan.md` §4. Styles are scoped with `@scope`, keyframe names are prefixed, browser defaults are restored inside wrappers, and all 62 remote assets are vendored under `site/public/assets/vendor/` with a URL-to-local rewrite plugin. Copy, links, logos, portraits and fonts remain exactly as captured; see `plan.md` §4.9 for the public-launch branding gate. Swiper is pinned to `^12.1.2` rather than the captured `^11.2.10` to fix advisory GHSA-hmx5-qpq5-p643; the rebuilt testimonial section still matches its capture (mean per-channel pixel difference 2.07/255).
+`site/src/sections/<folder>/App.jsx` holds nine original octascope sections rendered in this order: announcement, navigation, hero, use-cases, answers, architecture, resources, cta, footer. A nine-section capture was used only as a layout and motion reference; none of its copy, logos, portraits, links, or fonts are shipped. The page has its own indigo/teal system, a query-visual hero, six use-case cards, a Swiper carousel of real example answers with caveat notes, a local-execution explainer, honest documentation cards, and a CTA into the studio. All visuals are CSS/SVG authored for octascope; Inter is the only vendored font. Swiper is pinned to `^12.2.0`. The original capture specification remains in `plan.md` §4 for provenance and is explicitly superseded by the as-built note at the end of that file.
 
 ## License
 
