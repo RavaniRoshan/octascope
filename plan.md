@@ -367,3 +367,16 @@ The captured sections' own links stay untouched. The octascope studio link is no
 1. Re-verify `octascope` name availability (GitHub + npm) and `gh auth status`; set identity; create `C:\Users\shiva\projects\octascope`; commit plan; create public repo; add worktree `octascope-wt\v1`.
 2. M0: scaffold `site/` and `studio/`; vendor assets; prototype DuckDB-WASM worker + remote pinned read; confirm Pages deploy path.
 3. Proceed through M1 → M5 as gated above.
+
+---
+
+## 11. As-built override — landing page (user decision, 2026-12-17)
+
+The nine-section capture in §4 was supplied as a **design reference**, not as the product's landing page. The user clarified that the deliverable is octascope's own site. This section supersedes §4.4–4.9.
+
+- `site/src/sections/` now holds nine original sections in order: `announcement`, `navigation`, `hero`, `use-cases`, `answers`, `architecture`, `resources`, `cta`, `footer`.
+- Copy, brand mark, visuals, links, and motion are authored for octascope. No Copy.ai text, logo, portrait, link, or licensed ABC font ships; the only vendored font is open-source Inter.
+- The reference contributes only the section rhythm and interaction ideas: announcement strip, sticky nav with mobile menu, hero with marquee, card grid, Swiper carousel, explainer panel, doc carousel, CTA panel, footer.
+- Marketing copy points to the studio (`/app/`), the GitHub repo, docs, and the pinned Hugging Face dataset. The earlier "no adaptation" launch gate is closed by this explicit decision.
+- Studio accent was aligned to the site's indigo `#4f46e5`; share links additionally support `#/ask/<urlencoded question>` so landing-page examples prefill the studio ask box.
+- CI checks wrapper order and rejects any reference-site copy or asset URLs in `site/src` and `site/dist`.

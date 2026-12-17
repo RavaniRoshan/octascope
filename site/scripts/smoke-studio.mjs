@@ -68,6 +68,14 @@ try {
     mkdirSync(OUT, { recursive: true });
     await page.screenshot({ path: join(OUT, 'studio-result.png'), fullPage: true });
     console.log(`studio smoke screenshot: ${join(OUT, 'studio-result.png')}`);
+
+    // Landing-page "Try this question" links prefill the ask box via #/ask/.
+    const asked = 'Which repos trended most in the past month on 2025-05-01?';
+    const prefill = await browser.newPage({ viewport: { width: 1024, height: 768 } });
+    await prefill.goto(`${URL}#/ask/${encodeURIComponent(asked)}`, { waitUntil: 'domcontentloaded' });
+    await prefill.locator('.askbar-input').waitFor({ timeout: 15000 });
+    check('landing prefill link works', (await prefill.locator('.askbar-input').inputValue()) === asked);
+    await prefill.close();
   }
 } catch (e) {
   check('smoke run', false, String(e).slice(0, 300));
