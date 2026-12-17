@@ -1,0 +1,58 @@
+{
+  "generated_at": "2026-12-17T04:41:03Z",
+  "sources": {
+    "ossinsight-aggregates": "9cdc02b723ae9e02f9cafcf866767cdb85c919d8",
+    "github-repos": "63ca9aec787ac1b4da38a6a5200fe45fa59e4a35"
+  },
+  "files": {
+    "events_total": {
+      "rows": 1260299,
+      "bytes": 10369640,
+      "sha256": "a35470e3e2ed58d46119775efefbe6a2b87dc02e92ae442435ffe5868b9fb84c"
+    },
+    "repo_monthly_summary": {
+      "rows": 179930,
+      "bytes": 794809,
+      "sha256": "774eab21edabbc2e94695bdd94467cfe941bb33122ec91d57f2751a1069b9389"
+    },
+    "collections": {
+      "rows": 102,
+      "bytes": 2941,
+      "sha256": "8679e908b6f5c4e67b8624be460c9d53d762b5462dfca4e4645593cbe047a279"
+    },
+    "collection_items": {
+      "rows": 2454,
+      "bytes": 48099,
+      "sha256": "4f912f5f3a868d5623b3125d572da377cb767ee350a3f87ec932b0d7d04f8dc5"
+    },
+    "trending_repos": {
+      "rows": 78159,
+      "bytes": 1028308,
+      "sha256": "1aef7c678b5a0d997817a3810819e8424972fa3d6b91bb408baeb5b965eafd95"
+    },
+    "repos": {
+      "rows": 4102,
+      "bytes": 335182,
+      "sha256": "2aecb6618ceb3f3128b8d2b1c02f91c42c98e1dab29ebeb78d7bc4f6aa75a5b2"
+    },
+    "repo_topics": {
+      "rows": 31846,
+      "bytes": 155494,
+      "sha256": "6f16b5ef905e04527176d50e58010ef6910a4237a461677ec7836741914c2ac4",
+      "source": "ossinsight/github-repos pinned 63ca9aec787ac1b4da38a6a5200fe45fa59e4a35",
+      "built_at": "2026-12-17T04:48:56Z"
+    }
+  },
+  "notes": [
+    "trending_repos trimmed: top10 language='All' all (dt,period) daily + top5/language past_week on Mondays; period/language '' junk rows dropped; contributor_logins dropped.",
+    "repos dim built via GitHub API on 2026-12-17: 2163 collection repos by name first, then trending repos by id in frequency order; api calls attempted=4200 (budget 4200); ids beyond budget or 404 are unresolved and excluded.",
+    "repo_topics filtered to the resolved repos dimension ids."
+  ],
+  "repos_universe": {
+    "collections": 2163,
+    "monthly_distinct": 2343,
+    "trending_distinct": 8797
+  },
+  "repos_unresolved": 95,
+  "repos_resolved": 4102
+}
