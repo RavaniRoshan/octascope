@@ -20,10 +20,9 @@ jobs:
       - uses: astral-sh/setup-uv@v5
         with:
           version: "latest"
-      # npm install (not ci): the committed lockfile was generated on Windows
-      # and omits Linux native bindings for rolldown/vitest. npm install
-      # resolves the runner's platform-specific optional dependencies.
-      - run: npm install --no-audit --no-fund
+      # The committed root lockfile contains both Linux and Windows native
+      # bindings for rolldown/vitest, so npm ci works on every runner.
+      - run: npm ci --no-audit --no-fund
       - name: Section CSS scope check
         run: npm run scope
       - name: Studio tests

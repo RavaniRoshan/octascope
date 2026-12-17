@@ -24,9 +24,8 @@ jobs:
           node-version: 24
           cache: npm
       - uses: actions/configure-pages@v5
-      # npm install (not ci) resolves Linux native bindings absent from the
-      # Windows-generated lockfile.
-      - run: npm install --no-audit --no-fund
+      # Cross-platform root lockfile (Linux + Windows native bindings).
+      - run: npm ci --no-audit --no-fund
       - name: Build marketing site
         run: npm run build -w site
         env:
