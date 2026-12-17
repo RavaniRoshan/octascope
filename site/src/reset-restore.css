@@ -1,0 +1,215 @@
+/* Restore browser defaults inside section wrappers (plan.md §4.4 step 6).
+   Everything lives in @layer reset-restore, so every unlayered section
+   rule wins wherever the section CSS speaks; these rules only supply
+   UA defaults that Preflight-style resets strip and a section leaves
+   untouched. Scoped per wrapper via :where(.<folder>-root) descendants. */
+
+@layer reset-restore {
+  /* benchmark-report-root */
+  :where(.benchmark-report-root) h1 { font-size: 2em; font-weight: bold; margin: 0.67em 0; }
+  :where(.benchmark-report-root) h2 { font-size: 1.5em; font-weight: bold; margin: 0.83em 0; }
+  :where(.benchmark-report-root) h3 { font-size: 1.17em; font-weight: bold; margin: 1em 0; }
+  :where(.benchmark-report-root) h4 { font-size: 1em; font-weight: bold; margin: 1.33em 0; }
+  :where(.benchmark-report-root) h5 { font-size: 0.83em; font-weight: bold; margin: 1.67em 0; }
+  :where(.benchmark-report-root) h6 { font-size: 0.67em; font-weight: bold; margin: 2.33em 0; }
+  :where(.benchmark-report-root) p { margin: 1em 0; }
+  :where(.benchmark-report-root) ul { list-style-type: disc; padding-left: 40px; }
+  :where(.benchmark-report-root) ol { list-style-type: decimal; padding-left: 40px; }
+  :where(.benchmark-report-root) a { color: #0000ee; text-decoration: underline; }
+  :where(.benchmark-report-root) img, :where(.benchmark-report-root) video { max-width: 100%; height: auto; }
+  :where(.benchmark-report-root) button, :where(.benchmark-report-root) input, :where(.benchmark-report-root) select, :where(.benchmark-report-root) textarea { font-family: inherit; font-size: 100%; color: inherit; }
+  :where(.benchmark-report-root) strong, :where(.benchmark-report-root) b { font-weight: bolder; }
+  :where(.benchmark-report-root) em, :where(.benchmark-report-root) i { font-style: italic; }
+  :where(.benchmark-report-root) code { font-family: monospace; font-size: 1em; }
+  :where(.benchmark-report-root) pre { font-family: monospace; font-size: 1em; }
+  :where(.benchmark-report-root) table { border-collapse: separate; border-spacing: 2px; }
+  :where(.benchmark-report-root) hr { margin: 0.5em auto; border-width: 1px; border-style: inset; }
+  :where(.benchmark-report-root) svg { display: inline-block; }
+  :where(.benchmark-report-root) blockquote { margin: 1em 40px; }
+  :where(.benchmark-report-root) figure { margin: 1em 40px; }
+
+  /* main-navigation-root */
+  :where(.main-navigation-root) h1 { font-size: 2em; font-weight: bold; margin: 0.67em 0; }
+  :where(.main-navigation-root) h2 { font-size: 1.5em; font-weight: bold; margin: 0.83em 0; }
+  :where(.main-navigation-root) h3 { font-size: 1.17em; font-weight: bold; margin: 1em 0; }
+  :where(.main-navigation-root) h4 { font-size: 1em; font-weight: bold; margin: 1.33em 0; }
+  :where(.main-navigation-root) h5 { font-size: 0.83em; font-weight: bold; margin: 1.67em 0; }
+  :where(.main-navigation-root) h6 { font-size: 0.67em; font-weight: bold; margin: 2.33em 0; }
+  :where(.main-navigation-root) p { margin: 1em 0; }
+  :where(.main-navigation-root) ul { list-style-type: disc; padding-left: 40px; }
+  :where(.main-navigation-root) ol { list-style-type: decimal; padding-left: 40px; }
+  :where(.main-navigation-root) a { color: #0000ee; text-decoration: underline; }
+  :where(.main-navigation-root) img, :where(.main-navigation-root) video { max-width: 100%; height: auto; }
+  :where(.main-navigation-root) button, :where(.main-navigation-root) input, :where(.main-navigation-root) select, :where(.main-navigation-root) textarea { font-family: inherit; font-size: 100%; color: inherit; }
+  :where(.main-navigation-root) strong, :where(.main-navigation-root) b { font-weight: bolder; }
+  :where(.main-navigation-root) em, :where(.main-navigation-root) i { font-style: italic; }
+  :where(.main-navigation-root) code { font-family: monospace; font-size: 1em; }
+  :where(.main-navigation-root) pre { font-family: monospace; font-size: 1em; }
+  :where(.main-navigation-root) table { border-collapse: separate; border-spacing: 2px; }
+  :where(.main-navigation-root) hr { margin: 0.5em auto; border-width: 1px; border-style: inset; }
+  :where(.main-navigation-root) svg { display: inline-block; }
+  :where(.main-navigation-root) blockquote { margin: 1em 40px; }
+  :where(.main-navigation-root) figure { margin: 1em 40px; }
+
+  /* gtm-platform-root */
+  :where(.gtm-platform-root) h1 { font-size: 2em; font-weight: bold; margin: 0.67em 0; }
+  :where(.gtm-platform-root) h2 { font-size: 1.5em; font-weight: bold; margin: 0.83em 0; }
+  :where(.gtm-platform-root) h3 { font-size: 1.17em; font-weight: bold; margin: 1em 0; }
+  :where(.gtm-platform-root) h4 { font-size: 1em; font-weight: bold; margin: 1.33em 0; }
+  :where(.gtm-platform-root) h5 { font-size: 0.83em; font-weight: bold; margin: 1.67em 0; }
+  :where(.gtm-platform-root) h6 { font-size: 0.67em; font-weight: bold; margin: 2.33em 0; }
+  :where(.gtm-platform-root) p { margin: 1em 0; }
+  :where(.gtm-platform-root) ul { list-style-type: disc; padding-left: 40px; }
+  :where(.gtm-platform-root) ol { list-style-type: decimal; padding-left: 40px; }
+  :where(.gtm-platform-root) a { color: #0000ee; text-decoration: underline; }
+  :where(.gtm-platform-root) img, :where(.gtm-platform-root) video { max-width: 100%; height: auto; }
+  :where(.gtm-platform-root) button, :where(.gtm-platform-root) input, :where(.gtm-platform-root) select, :where(.gtm-platform-root) textarea { font-family: inherit; font-size: 100%; color: inherit; }
+  :where(.gtm-platform-root) strong, :where(.gtm-platform-root) b { font-weight: bolder; }
+  :where(.gtm-platform-root) em, :where(.gtm-platform-root) i { font-style: italic; }
+  :where(.gtm-platform-root) code { font-family: monospace; font-size: 1em; }
+  :where(.gtm-platform-root) pre { font-family: monospace; font-size: 1em; }
+  :where(.gtm-platform-root) table { border-collapse: separate; border-spacing: 2px; }
+  :where(.gtm-platform-root) hr { margin: 0.5em auto; border-width: 1px; border-style: inset; }
+  :where(.gtm-platform-root) svg { display: inline-block; }
+  :where(.gtm-platform-root) blockquote { margin: 1em 40px; }
+  :where(.gtm-platform-root) figure { margin: 1em 40px; }
+
+  /* gtm-ai-playbook-use-cases-root */
+  :where(.gtm-ai-playbook-use-cases-root) h1 { font-size: 2em; font-weight: bold; margin: 0.67em 0; }
+  :where(.gtm-ai-playbook-use-cases-root) h2 { font-size: 1.5em; font-weight: bold; margin: 0.83em 0; }
+  :where(.gtm-ai-playbook-use-cases-root) h3 { font-size: 1.17em; font-weight: bold; margin: 1em 0; }
+  :where(.gtm-ai-playbook-use-cases-root) h4 { font-size: 1em; font-weight: bold; margin: 1.33em 0; }
+  :where(.gtm-ai-playbook-use-cases-root) h5 { font-size: 0.83em; font-weight: bold; margin: 1.67em 0; }
+  :where(.gtm-ai-playbook-use-cases-root) h6 { font-size: 0.67em; font-weight: bold; margin: 2.33em 0; }
+  :where(.gtm-ai-playbook-use-cases-root) p { margin: 1em 0; }
+  :where(.gtm-ai-playbook-use-cases-root) ul { list-style-type: disc; padding-left: 40px; }
+  :where(.gtm-ai-playbook-use-cases-root) ol { list-style-type: decimal; padding-left: 40px; }
+  :where(.gtm-ai-playbook-use-cases-root) a { color: #0000ee; text-decoration: underline; }
+  :where(.gtm-ai-playbook-use-cases-root) img, :where(.gtm-ai-playbook-use-cases-root) video { max-width: 100%; height: auto; }
+  :where(.gtm-ai-playbook-use-cases-root) button, :where(.gtm-ai-playbook-use-cases-root) input, :where(.gtm-ai-playbook-use-cases-root) select, :where(.gtm-ai-playbook-use-cases-root) textarea { font-family: inherit; font-size: 100%; color: inherit; }
+  :where(.gtm-ai-playbook-use-cases-root) strong, :where(.gtm-ai-playbook-use-cases-root) b { font-weight: bolder; }
+  :where(.gtm-ai-playbook-use-cases-root) em, :where(.gtm-ai-playbook-use-cases-root) i { font-style: italic; }
+  :where(.gtm-ai-playbook-use-cases-root) code { font-family: monospace; font-size: 1em; }
+  :where(.gtm-ai-playbook-use-cases-root) pre { font-family: monospace; font-size: 1em; }
+  :where(.gtm-ai-playbook-use-cases-root) table { border-collapse: separate; border-spacing: 2px; }
+  :where(.gtm-ai-playbook-use-cases-root) hr { margin: 0.5em auto; border-width: 1px; border-style: inset; }
+  :where(.gtm-ai-playbook-use-cases-root) svg { display: inline-block; }
+  :where(.gtm-ai-playbook-use-cases-root) blockquote { margin: 1em 40px; }
+  :where(.gtm-ai-playbook-use-cases-root) figure { margin: 1em 40px; }
+
+  /* customer-testimonial-root */
+  :where(.customer-testimonial-root) h1 { font-size: 2em; font-weight: bold; margin: 0.67em 0; }
+  :where(.customer-testimonial-root) h2 { font-size: 1.5em; font-weight: bold; margin: 0.83em 0; }
+  :where(.customer-testimonial-root) h3 { font-size: 1.17em; font-weight: bold; margin: 1em 0; }
+  :where(.customer-testimonial-root) h4 { font-size: 1em; font-weight: bold; margin: 1.33em 0; }
+  :where(.customer-testimonial-root) h5 { font-size: 0.83em; font-weight: bold; margin: 1.67em 0; }
+  :where(.customer-testimonial-root) h6 { font-size: 0.67em; font-weight: bold; margin: 2.33em 0; }
+  :where(.customer-testimonial-root) p { margin: 1em 0; }
+  :where(.customer-testimonial-root) ul { list-style-type: disc; padding-left: 40px; }
+  :where(.customer-testimonial-root) ol { list-style-type: decimal; padding-left: 40px; }
+  :where(.customer-testimonial-root) a { color: #0000ee; text-decoration: underline; }
+  :where(.customer-testimonial-root) img, :where(.customer-testimonial-root) video { max-width: 100%; height: auto; }
+  :where(.customer-testimonial-root) button, :where(.customer-testimonial-root) input, :where(.customer-testimonial-root) select, :where(.customer-testimonial-root) textarea { font-family: inherit; font-size: 100%; color: inherit; }
+  :where(.customer-testimonial-root) strong, :where(.customer-testimonial-root) b { font-weight: bolder; }
+  :where(.customer-testimonial-root) em, :where(.customer-testimonial-root) i { font-style: italic; }
+  :where(.customer-testimonial-root) code { font-family: monospace; font-size: 1em; }
+  :where(.customer-testimonial-root) pre { font-family: monospace; font-size: 1em; }
+  :where(.customer-testimonial-root) table { border-collapse: separate; border-spacing: 2px; }
+  :where(.customer-testimonial-root) hr { margin: 0.5em auto; border-width: 1px; border-style: inset; }
+  :where(.customer-testimonial-root) svg { display: inline-block; }
+  :where(.customer-testimonial-root) blockquote { margin: 1em 40px; }
+  :where(.customer-testimonial-root) figure { margin: 1em 40px; }
+
+  /* platform-architecture-root */
+  :where(.platform-architecture-root) h1 { font-size: 2em; font-weight: bold; margin: 0.67em 0; }
+  :where(.platform-architecture-root) h2 { font-size: 1.5em; font-weight: bold; margin: 0.83em 0; }
+  :where(.platform-architecture-root) h3 { font-size: 1.17em; font-weight: bold; margin: 1em 0; }
+  :where(.platform-architecture-root) h4 { font-size: 1em; font-weight: bold; margin: 1.33em 0; }
+  :where(.platform-architecture-root) h5 { font-size: 0.83em; font-weight: bold; margin: 1.67em 0; }
+  :where(.platform-architecture-root) h6 { font-size: 0.67em; font-weight: bold; margin: 2.33em 0; }
+  :where(.platform-architecture-root) p { margin: 1em 0; }
+  :where(.platform-architecture-root) ul { list-style-type: disc; padding-left: 40px; }
+  :where(.platform-architecture-root) ol { list-style-type: decimal; padding-left: 40px; }
+  :where(.platform-architecture-root) a { color: #0000ee; text-decoration: underline; }
+  :where(.platform-architecture-root) img, :where(.platform-architecture-root) video { max-width: 100%; height: auto; }
+  :where(.platform-architecture-root) button, :where(.platform-architecture-root) input, :where(.platform-architecture-root) select, :where(.platform-architecture-root) textarea { font-family: inherit; font-size: 100%; color: inherit; }
+  :where(.platform-architecture-root) strong, :where(.platform-architecture-root) b { font-weight: bolder; }
+  :where(.platform-architecture-root) em, :where(.platform-architecture-root) i { font-style: italic; }
+  :where(.platform-architecture-root) code { font-family: monospace; font-size: 1em; }
+  :where(.platform-architecture-root) pre { font-family: monospace; font-size: 1em; }
+  :where(.platform-architecture-root) table { border-collapse: separate; border-spacing: 2px; }
+  :where(.platform-architecture-root) hr { margin: 0.5em auto; border-width: 1px; border-style: inset; }
+  :where(.platform-architecture-root) svg { display: inline-block; }
+  :where(.platform-architecture-root) blockquote { margin: 1em 40px; }
+  :where(.platform-architecture-root) figure { margin: 1em 40px; }
+
+  /* gtm-ai-strategy-resources-root */
+  :where(.gtm-ai-strategy-resources-root) h1 { font-size: 2em; font-weight: bold; margin: 0.67em 0; }
+  :where(.gtm-ai-strategy-resources-root) h2 { font-size: 1.5em; font-weight: bold; margin: 0.83em 0; }
+  :where(.gtm-ai-strategy-resources-root) h3 { font-size: 1.17em; font-weight: bold; margin: 1em 0; }
+  :where(.gtm-ai-strategy-resources-root) h4 { font-size: 1em; font-weight: bold; margin: 1.33em 0; }
+  :where(.gtm-ai-strategy-resources-root) h5 { font-size: 0.83em; font-weight: bold; margin: 1.67em 0; }
+  :where(.gtm-ai-strategy-resources-root) h6 { font-size: 0.67em; font-weight: bold; margin: 2.33em 0; }
+  :where(.gtm-ai-strategy-resources-root) p { margin: 1em 0; }
+  :where(.gtm-ai-strategy-resources-root) ul { list-style-type: disc; padding-left: 40px; }
+  :where(.gtm-ai-strategy-resources-root) ol { list-style-type: decimal; padding-left: 40px; }
+  :where(.gtm-ai-strategy-resources-root) a { color: #0000ee; text-decoration: underline; }
+  :where(.gtm-ai-strategy-resources-root) img, :where(.gtm-ai-strategy-resources-root) video { max-width: 100%; height: auto; }
+  :where(.gtm-ai-strategy-resources-root) button, :where(.gtm-ai-strategy-resources-root) input, :where(.gtm-ai-strategy-resources-root) select, :where(.gtm-ai-strategy-resources-root) textarea { font-family: inherit; font-size: 100%; color: inherit; }
+  :where(.gtm-ai-strategy-resources-root) strong, :where(.gtm-ai-strategy-resources-root) b { font-weight: bolder; }
+  :where(.gtm-ai-strategy-resources-root) em, :where(.gtm-ai-strategy-resources-root) i { font-style: italic; }
+  :where(.gtm-ai-strategy-resources-root) code { font-family: monospace; font-size: 1em; }
+  :where(.gtm-ai-strategy-resources-root) pre { font-family: monospace; font-size: 1em; }
+  :where(.gtm-ai-strategy-resources-root) table { border-collapse: separate; border-spacing: 2px; }
+  :where(.gtm-ai-strategy-resources-root) hr { margin: 0.5em auto; border-width: 1px; border-style: inset; }
+  :where(.gtm-ai-strategy-resources-root) svg { display: inline-block; }
+  :where(.gtm-ai-strategy-resources-root) blockquote { margin: 1em 40px; }
+  :where(.gtm-ai-strategy-resources-root) figure { margin: 1em 40px; }
+
+  /* demo-call-to-action-root */
+  :where(.demo-call-to-action-root) h1 { font-size: 2em; font-weight: bold; margin: 0.67em 0; }
+  :where(.demo-call-to-action-root) h2 { font-size: 1.5em; font-weight: bold; margin: 0.83em 0; }
+  :where(.demo-call-to-action-root) h3 { font-size: 1.17em; font-weight: bold; margin: 1em 0; }
+  :where(.demo-call-to-action-root) h4 { font-size: 1em; font-weight: bold; margin: 1.33em 0; }
+  :where(.demo-call-to-action-root) h5 { font-size: 0.83em; font-weight: bold; margin: 1.67em 0; }
+  :where(.demo-call-to-action-root) h6 { font-size: 0.67em; font-weight: bold; margin: 2.33em 0; }
+  :where(.demo-call-to-action-root) p { margin: 1em 0; }
+  :where(.demo-call-to-action-root) ul { list-style-type: disc; padding-left: 40px; }
+  :where(.demo-call-to-action-root) ol { list-style-type: decimal; padding-left: 40px; }
+  :where(.demo-call-to-action-root) a { color: #0000ee; text-decoration: underline; }
+  :where(.demo-call-to-action-root) img, :where(.demo-call-to-action-root) video { max-width: 100%; height: auto; }
+  :where(.demo-call-to-action-root) button, :where(.demo-call-to-action-root) input, :where(.demo-call-to-action-root) select, :where(.demo-call-to-action-root) textarea { font-family: inherit; font-size: 100%; color: inherit; }
+  :where(.demo-call-to-action-root) strong, :where(.demo-call-to-action-root) b { font-weight: bolder; }
+  :where(.demo-call-to-action-root) em, :where(.demo-call-to-action-root) i { font-style: italic; }
+  :where(.demo-call-to-action-root) code { font-family: monospace; font-size: 1em; }
+  :where(.demo-call-to-action-root) pre { font-family: monospace; font-size: 1em; }
+  :where(.demo-call-to-action-root) table { border-collapse: separate; border-spacing: 2px; }
+  :where(.demo-call-to-action-root) hr { margin: 0.5em auto; border-width: 1px; border-style: inset; }
+  :where(.demo-call-to-action-root) svg { display: inline-block; }
+  :where(.demo-call-to-action-root) blockquote { margin: 1em 40px; }
+  :where(.demo-call-to-action-root) figure { margin: 1em 40px; }
+
+  /* footer-root */
+  :where(.footer-root) h1 { font-size: 2em; font-weight: bold; margin: 0.67em 0; }
+  :where(.footer-root) h2 { font-size: 1.5em; font-weight: bold; margin: 0.83em 0; }
+  :where(.footer-root) h3 { font-size: 1.17em; font-weight: bold; margin: 1em 0; }
+  :where(.footer-root) h4 { font-size: 1em; font-weight: bold; margin: 1.33em 0; }
+  :where(.footer-root) h5 { font-size: 0.83em; font-weight: bold; margin: 1.67em 0; }
+  :where(.footer-root) h6 { font-size: 0.67em; font-weight: bold; margin: 2.33em 0; }
+  :where(.footer-root) p { margin: 1em 0; }
+  :where(.footer-root) ul { list-style-type: disc; padding-left: 40px; }
+  :where(.footer-root) ol { list-style-type: decimal; padding-left: 40px; }
+  :where(.footer-root) a { color: #0000ee; text-decoration: underline; }
+  :where(.footer-root) img, :where(.footer-root) video { max-width: 100%; height: auto; }
+  :where(.footer-root) button, :where(.footer-root) input, :where(.footer-root) select, :where(.footer-root) textarea { font-family: inherit; font-size: 100%; color: inherit; }
+  :where(.footer-root) strong, :where(.footer-root) b { font-weight: bolder; }
+  :where(.footer-root) em, :where(.footer-root) i { font-style: italic; }
+  :where(.footer-root) code { font-family: monospace; font-size: 1em; }
+  :where(.footer-root) pre { font-family: monospace; font-size: 1em; }
+  :where(.footer-root) table { border-collapse: separate; border-spacing: 2px; }
+  :where(.footer-root) hr { margin: 0.5em auto; border-width: 1px; border-style: inset; }
+  :where(.footer-root) svg { display: inline-block; }
+  :where(.footer-root) blockquote { margin: 1em 40px; }
+  :where(.footer-root) figure { margin: 1em 40px; }
+
+}

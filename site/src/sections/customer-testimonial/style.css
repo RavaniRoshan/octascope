@@ -1,0 +1,32 @@
+@font-face{font-family:Inter;src:url('https://assets.21st.dev/42nd/studio/87d24030464e8dc4fd036f75656bfaea0041368111e390bfb1ccb6c00739fb0f/assets/inter.woff2') format('woff2');font-style:normal;font-weight:100 900;font-display:swap}
+@scope (.customer-testimonial-root) {
+
+*{box-sizing:border-box}
+:scope{margin:0;min-height:100%;width:100%}
+:scope{background:#fff;color:#fff;font-family:Inter,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.testimonials{padding:86px 28px 104px}
+.section-container{width:100%;max-width:1398px;margin:0 auto}
+.carousel-container{position:relative}
+.testimonial-carousel{overflow:hidden}
+.testimonial-card{display:flex;background:#131516}
+.portrait{display:block;width:45.78%;max-width:640px;aspect-ratio:1;object-fit:cover;align-self:stretch;min-width:0}
+.testimonial-info{display:flex;flex:1;min-width:0;flex-direction:column;justify-content:flex-end;align-items:flex-start}
+.quote{padding:0 15% 48px 70px;width:100%}
+h2{font-size:24px;line-height:32px;font-weight:600;letter-spacing:-.48px;margin:0 0 24px}
+.attribution-row{display:flex;align-self:stretch;min-height:150px}
+.attribution{display:flex;flex:1;flex-direction:column;justify-content:center;align-items:flex-start;border-top:1px solid #ffffff33;padding:0 18px 0 70px;font-size:16px;line-height:27px}
+.attribution strong{font-weight:700}
+.company{display:flex;align-items:center;justify-content:flex-start;width:50%;padding-left:7%;background:#fff}
+.company img{display:block;max-height:64px;max-width:100%;width:auto;height:auto}
+.pagination-position{position:absolute;z-index:10;inset:0 0 auto auto;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:16px;width:54.22%;padding:65px 0 0 70px;pointer-events:none}
+.carousel-pagination{position:relative;bottom:8px;display:flex;gap:6px;align-items:center;height:6px;pointer-events:auto}
+.carousel-bullet{background:#ffffff59;border-radius:3px;width:6px;height:6px;padding:0;transition:width .8s;overflow:hidden;cursor:pointer;flex-shrink:0}
+.carousel-bullet.is-active{width:88px;display:flex;position:relative}
+.bullet-progress{opacity:0;background:#fff;border-radius:3px;width:0;height:6px}
+.is-active .bullet-progress{--progress:0;opacity:1;width:calc(88px * (1 - var(--progress)));transition:width .3s linear}
+.carousel-bullet:focus-visible{outline:2px solid #4d65ff;outline-offset:3px}
+@media(max-width:1279px){.quote{padding-left:40px;padding-bottom:32px}.attribution{padding-left:40px}.pagination-position{padding-top:32px;padding-left:40px}}
+@media(max-width:991px){.testimonials{padding:64px 28px}.portrait{width:40%;aspect-ratio:auto}.attribution-row{min-height:auto}.company img{max-height:32px}.attribution{padding:16px 18px 16px 24px}.quote{padding:80px 15% 0 24px}.pagination-position{width:60%;padding-left:24px}}
+@media(max-width:767px){.testimonial-card{flex-direction:column}.portrait{width:100%;max-width:none;height:424px;aspect-ratio:auto}.testimonial-info{width:100%}.company{width:auto;padding-left:40px;padding-right:40px}.pagination-position{width:100%;margin-top:448px;padding-top:0;left:0}}
+@media(max-width:479px){.testimonials{padding:4px}.quote{padding:46px 15% 24px 16px}.attribution{padding:8px 0 16px 16px}.company{width:auto;max-width:150px;padding:16px 40px 16px 20px}.company img{max-height:24px}.pagination-position{padding-left:16px}}
+}
