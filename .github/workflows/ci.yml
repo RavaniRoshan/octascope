@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: astral-sh/setup-uv@v5
+        with:
+          version: "latest"
+      - run: npm ci
+      - name: Section CSS scope check
+        run: npm run scope
+      - name: Studio tests
+        run: npm test
+      - name: Seed verification
+        run: cd pipeline && uv run --with duckdb python verify_seed.py
+      - name: Golden SQL (40 questions)
+        run: uv run --with duckdb python evals/check_golden_sql.py
+      - name: Build both apps
+        run: npm run build
+      - name: No remote asset URLs in built site
+        run: |
+          if grep -R "assets.21st.dev" site/dist --exclude-dir=vendor; then
+            echo "Found remote 21st.dev references in site build" >&2
+            exit 1
+          fi
+      - name: Marketing site has all 9 wrappers in order
+        run: node scripts/check-wrappers.mjs
+        working-directory: site
