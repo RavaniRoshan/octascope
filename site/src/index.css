@@ -1,0 +1,50 @@
+/* The captured sections were rendered inside a reset page with no body margin.
+   Their own body rules were rewritten to :scope wrappers, so reset globally. */
+html, body, #root { margin: 0; padding: 0; }
+
+/* Wrapper rules (plan.md §4.4 step 6).
+   isolation: isolate keeps negative z-index layers inside a section above
+   the section's own background. The navigation wrapper additionally sticks,
+   because the captured inner sticky nav cannot stick past its wrapper. */
+
+.benchmark-report-root {
+  isolation: isolate;
+}
+
+.main-navigation-root {
+  isolation: isolate;
+}
+
+.gtm-platform-root {
+  isolation: isolate;
+}
+
+.gtm-ai-playbook-use-cases-root {
+  isolation: isolate;
+}
+
+.customer-testimonial-root {
+  isolation: isolate;
+}
+
+.platform-architecture-root {
+  isolation: isolate;
+}
+
+.gtm-ai-strategy-resources-root {
+  isolation: isolate;
+}
+
+.demo-call-to-action-root {
+  isolation: isolate;
+}
+
+.footer-root {
+  isolation: isolate;
+}
+
+#main-navigation-root.main-navigation-root {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}

@@ -1,0 +1,18 @@
+{
+  "name": "octascope",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Local-first, AI-native OSSInsight successor: ask GitHub anything in DuckDB SQL.",
+  "workspaces": ["site", "studio"],
+  "scripts": {
+    "dev:site": "npm run dev -w site",
+    "dev:studio": "npm run dev -w studio",
+    "build": "npm run build -w site && npm run build -w studio",
+    "test": "npm test -w studio",
+    "typecheck": "npm run typecheck -w studio",
+    "scope": "node site/scripts/check-scope.mjs",
+    "eval:golden": "python evals/check_golden_sql.py",
+    "seed:verify": "cd pipeline && uv run python verify_seed.py"
+  },
+  "engines": { "node": ">=22" }
+}
